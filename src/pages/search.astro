@@ -247,7 +247,7 @@ const base  = import.meta.env.BASE_URL.replace(/\/$/, '');
           <a href="${B}/product/${p.id}" class="product-card">
             <img src="${p.image || 'https://picsum.photos/seed/product/400/400'}" alt="${p.title}" class="product-card__img" loading="lazy" />
             ${hasDiscount ? `<div class="product-card__badge">${pct}% OFF</div>` : ''}
-            <button class="product-card__wish" onclick="event.preventDefault()">🤍</button>
+            <button class="product-card__wish" data-id="${p.id}" data-title="${(p.title||'').replace(/"/g,'&quot;')}" data-price="${p.price}" data-image="${p.image||''}" onclick="event.preventDefault();event.stopPropagation();const isNow=window.kebayToggleWishlist(this.dataset.id,this.dataset.title,parseInt(this.dataset.price),this.dataset.image);this.textContent=isNow?'❤️':'🤍';">${(window as any).kebayIsWished?.(p.id) ? '❤️' : '🤍'}</button>
             <div class="product-card__body">
               <div class="product-card__title">${p.title}</div>
               <div style="margin-top:4px;">

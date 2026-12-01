@@ -20,6 +20,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
   <script define:vars={{ BASE_URL: base }}>
     window.BASE_URL = BASE_URL;
+
+    // ── Global wishlist toggle — works on every page ──
+    window.kebayToggleWishlist = function(id, title, price, image) {
+      const wishlist = JSON.parse(localStorage.getItem('kebay_wishlist') || '[]');
+      const idx = wishlist.findIndex(w => w.id === id);
+      let isNowWished;
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        isNowWished = false;
+      } else {
+        wishlist.push({ id, title, price, image });
+        isNowWished = true;
+      }
+      localStorage.setItem('kebay_wishlist', JSON.stringify(wishlist));
+      window.dispatchEvent(new CustomEvent('kebay:wishlist-updated', { detail: { id, isWished: isNowWished } }));
+      return isNowWished;
+    };
+
+    window.kebayIsWished = function(id) {
+      const wishlist = JSON.parse(localStorage.getItem('kebay_wishlist') || '[]');
+      return wishlist.some(w => w.id === id);
+    };
   </script>
 </head>
 <body>

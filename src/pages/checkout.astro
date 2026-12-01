@@ -198,7 +198,7 @@ import Footer from '../components/Footer.astro';
     const sellerTotal = group.items.reduce((s: number, i: any) => s + i.price * i.quantity, 0);
 
     const lines = group.items.map((i: any) =>
-      `Hi ${group.name}, I'd like to buy: ${i.title} (KSh ${i.price.toLocaleString('en-KE')}) — Kebay: ${window.location.origin}/product/${i.id}${i.quantity > 1 ? ` (qty: ${i.quantity})` : ''}`
+      `Hi ${group.name}, I'd like to buy: ${i.title} (KSh ${i.price.toLocaleString('en-KE')}) — Kebay: ${window.location.origin}${_B}/product/${i.id}${i.quantity > 1 ? ` (qty: ${i.quantity})` : ''}`
     ).join('\n');
 
     const msg = `${lines}\n\nTotal: ${ksh(sellerTotal)}\nName: ${name}\nPhone: ${phone}\nAddress: ${address || 'TBD'}${notes ? '\nNotes: ' + notes : ''}`;

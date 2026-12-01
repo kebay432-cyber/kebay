@@ -206,9 +206,31 @@ import Footer from '../components/Footer.astro';
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      document.getElementById('authNotice')!.style.display = 'block';
-      allOrders = demoOrders;
-      renderOrders();
+      // Show sign-in gate, hide everything else
+      document.getElementById('authNotice')!.style.display = 'none';
+      document.getElementById('ordersEmpty')!.style.display = 'none';
+      const container = document.querySelector('.container') as HTMLElement;
+      if (container && !document.getElementById('ordersSignInGate')) {
+        const gate = document.createElement('div');
+        gate.id = 'ordersSignInGate';
+        gate.style.cssText = 'text-align:center;padding:60px 20px;';
+        const _B = (window as any).BASE_URL || '';
+        gate.innerHTML = `
+          <div style="font-size:56px;margin-bottom:16px;">📦</div>
+          <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">Sign in to see your orders</h2>
+          <p style="color:#888;margin-bottom:24px;font-size:14px;">Once you sign in, all your orders will appear here.</p>
+          <a href="${_B}/auth/signin?return=${encodeURIComponent(window.location.pathname)}"
+            style="display:inline-block;padding:14px 32px;background:#e8450a;color:#fff;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none;">
+            Sign In
+          </a>
+          <div style="margin-top:16px;">
+            <a href="${_B}/auth/register" style="color:#e8450a;font-weight:600;font-size:14px;">No account? Register free →</a>
+          </div>`;
+        // Insert after the heading row
+        const heading = container.querySelector('div[style*="justify-content:space-between"]');
+        if (heading) heading.insertAdjacentElement('afterend', gate);
+        else container.prepend(gate);
+      }
       return;
     }
 
@@ -218,12 +240,7 @@ import Footer from '../components/Footer.astro';
       .eq('buyer_id', user.id)
       .order('created_at', { ascending: false });
 
-    allOrders = orders?.length ? orders : demoOrders;
-    if (!orders?.length) {
-      document.getElementById('authNotice')!.textContent = '💡 No orders yet — showing demo data.';
-      document.getElementById('authNotice')!.style.display = 'block';
-    }
-
+    allOrders = orders || [];
     renderOrders();
   }
 

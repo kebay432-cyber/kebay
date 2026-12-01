@@ -292,11 +292,12 @@ const demoProducts = DEMO_PRODUCTS.slice(0, 6).map(p => ({
       ? `<span class="product-card__original">${ksh(orig)}</span>`
       : '';
     const img = p.images?.[0] || p.image || 'https://picsum.photos/seed/product/400/400';
+    const isWished = (window as any).kebayIsWished?.(p.id);
     return `
       <a href="${B}/product/${p.id}" class="product-card">
         <img src="${img}" alt="${p.title}" class="product-card__img" loading="lazy" />
         ${badgeHtml}
-        <button class="product-card__wish">🤍</button>
+        <button class="product-card__wish" data-id="${p.id}" data-title="${p.title.replace(/"/g,'&quot;')}" data-price="${p.price}" data-image="${img}" onclick="event.preventDefault();event.stopPropagation();const isNow=window.kebayToggleWishlist(this.dataset.id,this.dataset.title,parseInt(this.dataset.price),this.dataset.image);this.textContent=isNow?'❤️':'🤍';">${isWished ? '❤️' : '🤍'}</button>
         <div class="product-card__body">
           <div class="product-card__title">${p.title}</div>
           <div>
