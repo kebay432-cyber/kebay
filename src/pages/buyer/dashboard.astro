@@ -62,7 +62,7 @@ import Footer from '../../components/Footer.astro';
           </div>
           <div style="margin-bottom:14px;">
             <label style="font-size:12px;font-weight:600;color:#888;display:block;margin-bottom:4px;">WHATSAPP NUMBER</label>
-            <input id="pWa" type="tel" class="form-input" placeholder="e.g. 254712345678" />
+            <input id="pWa" type="tel" data-wa-input class="form-input" placeholder="e.g. 0712345678" />
           </div>
           <div style="margin-bottom:20px;">
             <label style="font-size:12px;font-weight:600;color:#888;display:block;margin-bottom:4px;">LOCATION</label>
@@ -290,8 +290,15 @@ import Footer from '../../components/Footer.astro';
   document.getElementById('saveProfileBtn')?.addEventListener('click', async () => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
-    const name = (document.getElementById('pName') as HTMLInputElement).value.trim();
-    const wa = (document.getElementById('pWa') as HTMLInputElement).value.trim().replace(/[\s-]/g,'');
+    const name  = (document.getElementById('pName') as HTMLInputElement).value.trim();
+    const waInp = document.getElementById('pWa') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(waInp.value);
+    if (waInp.value.trim() && !parsed?.valid) {
+      waInp.style.borderColor = '#e53e3e';
+      waInp.focus();
+      return;
+    }
+    const wa = parsed?.e164 || waInp.value.trim().replace(/[\s-]/g,'');
     const location = (document.getElementById('pLocation') as HTMLInputElement).value.trim();
     await supabase.from('profiles').update({ full_name: name, whatsapp_number: wa }).eq('id', user.id);
     if (location) localStorage.setItem('kebay_location', location);

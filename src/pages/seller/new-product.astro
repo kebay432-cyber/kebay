@@ -125,7 +125,7 @@ import Footer from '../../components/Footer.astro';
         <!-- WhatsApp field (shown/hidden based on profile) -->
         <div class="form-group" id="waField">
           <label class="form-label">📲 Your WhatsApp Number (required)</label>
-          <input class="form-input" type="tel" id="whatsapp" placeholder="e.g. 0712345678" />
+          <input class="form-input" type="tel" id="whatsapp" data-wa-input placeholder="e.g. 0712345678" />
           <div style="font-size:12px;color:#888;margin-top:4px;">Buyers will be sent to this number when they click Buy.</div>
         </div>
         <div id="waSavedBadge" style="display:none;padding:10px 14px;background:#f0fff4;border:1px solid #c6f6d5;border-radius:10px;margin-bottom:16px;align-items:center;gap:10px;">
@@ -455,7 +455,8 @@ import Footer from '../../components/Footer.astro';
     const stock = parseInt((document.getElementById('stock') as HTMLInputElement).value);
     const description = (document.getElementById('description') as HTMLTextAreaElement).value.trim();
     const whatsappInput = (document.getElementById('whatsapp') as HTMLInputElement).value.trim().replace(/\s+/g, '');
-    const whatsapp = whatsappInput || savedWaNumber;
+    const waParsed = (window as any).kebayParseWA?.(whatsappInput);
+    const whatsapp = waParsed?.valid ? waParsed.e164 : (whatsappInput || savedWaNumber);
 
     if (!user) {
       localStorage.setItem('kebay_draft_product', JSON.stringify({ title, category, price, originalPrice, stock, description, whatsapp }));

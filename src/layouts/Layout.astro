@@ -42,6 +42,83 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       const wishlist = JSON.parse(localStorage.getItem('kebay_wishlist') || '[]');
       return wishlist.some(w => w.id === id);
     };
+
+    // ── WhatsApp number normaliser & validator ──
+    // Accepts any common Kenyan format, autocorrects on blur
+    window.kebayParseWA = function(raw) {
+      if (!raw) return { valid: false, e164: '', display: '' };
+      let p = raw.trim().replace(/[\s\-\(\)\.]/g, '');
+      if (p.startsWith('+254')) p = p.slice(1);
+      if (p.startsWith('254')) p = p.slice(3);
+      if (p.startsWith('0'))   p = p.slice(1);
+      const valid = /^[71]\d{8}$/.test(p);
+      const e164  = valid ? '254' + p : '';
+      const display = valid
+        ? '+254 ' + p.slice(0,3) + ' ' + p.slice(3,6) + ' ' + p.slice(6)
+        : '';
+      return { valid, e164, display };
+    };
+
+    window.kebayUpgradeWAInputs = function() {
+      document.querySelectorAll('input[data-wa-input]').forEach(function(el) {
+        const input = el;
+        if (input.dataset.waUpgraded) return;
+        input.dataset.waUpgraded = '1';
+
+        // Inject preview element right after the input
+        const preview = document.createElement('div');
+        preview.style.cssText = 'font-size:12px;margin-top:5px;font-weight:600;min-height:16px;transition:color .15s;';
+        input.insertAdjacentElement('afterend', preview);
+
+        function refresh(autocorrect) {
+          const raw = input.value;
+          if (!raw.trim()) {
+            preview.textContent = '';
+            input.style.borderColor = '';
+            input.dataset.waE164 = '';
+            return;
+          }
+          const r = window.kebayParseWA(raw);
+          if (r.valid) {
+            // Autocorrect: replace input value with the clean formatted local number
+            if (autocorrect) {
+              const local = r.e164.slice(3); // e.g. 712345678
+              input.value = '0' + local;     // → 0712345678
+            }
+            preview.textContent = '✅ ' + r.display;
+            preview.style.color = '#1a7a4a';
+            input.style.borderColor = '#1a7a4a';
+            input.dataset.waE164 = r.e164;
+          } else {
+            // Try to give a helpful hint based on what was typed
+            const digits = raw.replace(/\D/g,'');
+            let hint = '❌ Enter a Kenyan number, e.g. 0712 345 678';
+            if (digits.length > 0 && digits.length < 9) hint = '❌ Too short — need 9 digits after prefix';
+            if (digits.length > 12) hint = '❌ Too long — check the number';
+            preview.textContent = hint;
+            preview.style.color = '#e53e3e';
+            input.style.borderColor = '#e53e3e';
+            input.dataset.waE164 = '';
+          }
+        }
+
+        // Live feedback while typing (no autocorrect yet)
+        input.addEventListener('input', function() { refresh(false); });
+
+        // Autocorrect + final validation on blur
+        input.addEventListener('blur', function() { refresh(true); });
+
+        // Seed with existing value
+        if (input.value) refresh(false);
+      });
+    };
+
+    // Auto-run when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', window.kebayUpgradeWAInputs);
+    } else {
+      setTimeout(window.kebayUpgradeWAInputs, 0);
+    }
   </script>
 </head>
 <body>

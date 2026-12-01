@@ -182,7 +182,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div class="form-row">
             <label class="form-lbl">WhatsApp Number</label>
-            <input id="profileWa" type="tel" class="form-inp" placeholder="e.g. 254712345678" />
+            <input id="profileWa" type="tel" data-wa-input class="form-inp" placeholder="e.g. 0712345678" />
             <div style="font-size:12px;color:#888;margin-top:4px;">Buyers contact you on this number when they click Buy.</div>
           </div>
           <div class="form-row">
@@ -379,10 +379,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span style="font-size:18px;">⚠️</span>
           <div style="flex:1;min-width:180px;font-size:14px;"><strong>Add your WhatsApp number</strong> — buyers contact you here</div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <input id="waInput" type="tel" placeholder="e.g. 254712345678" style="padding:9px 13px;border:1.5px solid #fde68a;border-radius:8px;font-size:14px;outline:none;width:180px;" />
+            <input id="waInput" type="tel" data-wa-input placeholder="e.g. 0712345678" style="padding:9px 13px;border:1.5px solid #fde68a;border-radius:8px;font-size:14px;outline:none;width:180px;" />
             <button onclick="window._saveWa()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button>
           </div>
         </div>`;
+      setTimeout(() => window.kebayUpgradeWAInputs?.(), 50);
     } else {
       strip.innerHTML = `
         <div style="background:#f0fff4;border:1px solid #c6f6d5;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -394,10 +395,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <button onclick="window._startEditWa()" style="padding:7px 13px;background:#fff;border:1.5px solid #c6f6d5;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">✏️ Edit</button>
         </div>
         <div id="waEditRow" style="display:none;margin-top:8px;gap:8px;flex-wrap:wrap;">
-          <input id="waInputEdit" type="tel" value="${wa}" style="flex:1;min-width:180px;padding:9px 13px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:14px;outline:none;" />
+          <input id="waInputEdit" type="tel" data-wa-input value="${wa}" style="flex:1;min-width:180px;padding:9px 13px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:14px;outline:none;" />
           <button onclick="window._saveWaEdit()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button>
         </div>`;
-    }
+    setTimeout(() => (window as any).kebayUpgradeWAInputs?.(), 50);
   }
 
   async function loadDashboard() {
@@ -431,10 +432,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   // ── WhatsApp ──
   (window as any)._saveWa = async () => {
-    const val = (document.getElementById('waInput') as HTMLInputElement)?.value.trim().replace(/[\s-]/g,'');
-    if (!val) return;
+    const inp = document.getElementById('waInput') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(inp?.value || '');
+    if (!parsed?.valid) {
+      inp.style.borderColor = '#e53e3e';
+      return;
+    }
     const { data: { user } } = await supabase.auth.getUser();
-    if (user) await supabase.from('profiles').update({ whatsapp_number: val }).eq('id', user.id);
+    if (user) await supabase.from('profiles').update({ whatsapp_number: parsed.e164 }).eq('id', user.id);
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', user!.id).single();
     renderWaStrip(profile);
   };
@@ -443,10 +448,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (row) row.style.display = 'flex';
   };
   (window as any)._saveWaEdit = async () => {
-    const val = (document.getElementById('waInputEdit') as HTMLInputElement)?.value.trim().replace(/[\s-]/g,'');
-    if (!val) return;
+    const inp = document.getElementById('waInputEdit') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(inp?.value || '');
+    if (!parsed?.valid) {
+      inp.style.borderColor = '#e53e3e';
+      return;
+    }
     const { data: { user } } = await supabase.auth.getUser();
-    if (user) await supabase.from('profiles').update({ whatsapp_number: val }).eq('id', user.id);
+    if (user) await supabase.from('profiles').update({ whatsapp_number: parsed.e164 }).eq('id', user.id);
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', user!.id).single();
     renderWaStrip(profile);
   };
@@ -516,7 +525,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
     const name = (document.getElementById('profileName') as HTMLInputElement).value.trim();
-    const wa   = (document.getElementById('profileWa') as HTMLInputElement).value.trim().replace(/[\s-]/g,'');
+    const waInp = document.getElementById('profileWa') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(waInp.value);
+    if (waInp.value.trim() && !parsed?.valid) {
+      waInp.style.borderColor = '#e53e3e';
+      waInp.focus();
+      return;
+    }
+    const wa = parsed?.e164 || waInp.value.trim().replace(/[\s-]/g,'');
     await supabase.from('profiles').update({ full_name: name, whatsapp_number: wa }).eq('id', user.id);
     document.getElementById('profileSaved')!.style.display = 'inline';
     setTimeout(() => { document.getElementById('profileSaved')!.style.display = 'none'; }, 2000);

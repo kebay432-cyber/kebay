@@ -98,7 +98,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <label>Password</label>
           <input id="b_pass" type="password" placeholder="At least 6 characters" required minlength="6" />
           <label>WhatsApp number <span style="font-weight:400;color:#888;">(optional)</span></label>
-          <input id="b_wa" type="tel" placeholder="e.g. 0712 345 678" />
+          <input id="b_wa" type="tel" data-wa-input placeholder="e.g. 0712 345 678" />
           <button type="submit" id="buyerSubmit" class="submit-btn">Create Account</button>
           <p class="terms">
             By creating an account you agree to Kebay's <a href="#" style="color:#e8450a;">Conditions of Use</a> and <a href="#" style="color:#e8450a;">Privacy Notice</a>.
@@ -239,7 +239,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <h3>Contact Information</h3>
               <p class="panel-desc">How buyers will reach you</p>
               <label>WhatsApp number <span style="color:#e8450a;">*</span></label>
-              <input id="s_wa" type="tel" placeholder="e.g. 0712 345 678" />
+              <input id="s_wa" type="tel" data-wa-input placeholder="e.g. 0712 345 678" />
               <div class="helper">Required — buyers click Buy and are sent to this number automatically.</div>
               <label>Location / Town</label>
               <input id="s_location" type="text" placeholder="e.g. Nairobi, Mombasa, Kisumu" />
@@ -388,9 +388,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const pass  = (document.getElementById('s_pass') as HTMLInputElement).value;
     const name  = (document.getElementById('s_name') as HTMLInputElement).value.trim();
     const biz   = (document.getElementById('s_business') as HTMLInputElement).value.trim();
-    let wa      = (document.getElementById('s_wa') as HTMLInputElement).value.trim().replace(/[\s-]/g, '');
-    if (wa.startsWith('07') || wa.startsWith('01')) wa = '254' + wa.slice(1);
-    else if (wa.startsWith('+')) wa = wa.slice(1);
+    let wa      = (document.getElementById('s_wa') as HTMLInputElement).value.trim();
+    const waSellerParsed = (window as any).kebayParseWA?.(wa);
+    wa = waSellerParsed?.valid ? waSellerParsed.e164 : wa.replace(/[\s-]/g,'').replace(/^\+/,'');
 
     const { data, error } = await supabase.auth.signUp({
       email, password: pass,
@@ -429,9 +429,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const name  = (document.getElementById('b_name') as HTMLInputElement).value.trim();
     const email = (document.getElementById('b_email') as HTMLInputElement).value.trim();
     const pass  = (document.getElementById('b_pass') as HTMLInputElement).value;
-    let wa      = (document.getElementById('b_wa') as HTMLInputElement).value.trim().replace(/[\s-]/g, '');
-    if (wa.startsWith('07') || wa.startsWith('01')) wa = '254' + wa.slice(1);
-    else if (wa.startsWith('+')) wa = wa.slice(1);
+    let wa      = (document.getElementById('b_wa') as HTMLInputElement).value.trim();
+    const waParsed = (window as any).kebayParseWA?.(wa);
+    wa = waParsed?.valid ? waParsed.e164 : wa.replace(/[\s-]/g,'').replace(/^\+/,'');
 
     btn.textContent = 'Creating account…'; btn.disabled = true; err.style.display = 'none';
 
