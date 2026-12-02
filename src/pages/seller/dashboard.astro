@@ -11,11 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-
-    /* ── PAGE WRAPPER ── */
     .dash { max-width: 900px; margin: 0 auto; padding: 20px 16px 80px; }
-
-    /* ── PAGE HEADER ── */
     .dash-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
     .dash-title { font-size: 22px; font-weight: 900; }
     .dash-subtitle { font-size: 14px; color: #888; margin-top: 2px; }
@@ -23,42 +19,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .btn-new  { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; background: #e8450a; color: #fff; border-radius: 50px; font-weight: 700; font-size: 14px; text-decoration: none; }
     .btn-out  { padding: 10px 18px; border: 1.5px solid #e5e5e5; border-radius: 50px; font-weight: 600; font-size: 14px; background: #fff; cursor: pointer; color: #666; }
     .btn-out:hover { border-color: #e8450a; color: #e8450a; }
-
-    /* ── KPI STRIP ── */
     .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
     .kpi-card  { background: #fff; border-radius: 14px; padding: 16px 18px; border: 1px solid #f0f0f0; }
     .kpi-num   { font-size: 28px; font-weight: 900; line-height: 1; }
     .kpi-label { font-size: 11px; color: #888; margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
-
-    /* ── TABS ── */
-    .tab-row { display: flex; border-bottom: 2px solid #e5e5e5; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; gap: 0; }
+    .tab-row { display: flex; border-bottom: 2px solid #e5e5e5; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
     .tab-row::-webkit-scrollbar { display: none; }
     .tab-btn { padding: 10px 18px; font-size: 14px; font-weight: 700; border: none; background: none; cursor: pointer; border-bottom: 3px solid transparent; color: #888; margin-bottom: -2px; white-space: nowrap; transition: color .15s, border-color .15s; }
     .tab-btn.active { border-bottom-color: #e8450a; color: #e8450a; }
     .tab-btn:hover:not(.active) { color: #333; }
-
-    /* ── PANELS ── */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
-    /* ── CARDS ── */
     .card { background: #fff; border-radius: 14px; border: 1px solid #f0f0f0; margin-bottom: 16px; overflow: hidden; }
     .card-header { padding: 14px 18px; border-bottom: 1px solid #f5f5f5; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .card-title { font-size: 15px; font-weight: 800; }
     .card-body  { padding: 16px 18px; }
-
-    /* ── 2-COL GRID ── */
     .two-col { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 700px) { .two-col { grid-template-columns: 60% 1fr; } }
-
-    /* ── STATUS PILLS ── */
     .pill { display: inline-block; padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 700; }
     .pill-pending   { background: #fff9c4; color: #856404; }
     .pill-confirmed { background: #dbeafe; color: #1d4ed8; }
     .pill-shipped   { background: #ede9fe; color: #7c3aed; }
     .pill-delivered { background: #dcfce7; color: #15803d; }
-
-    /* ── ROW ── */
     .row { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f8f8f8; }
     .row:last-child { border-bottom: none; }
     .row-img  { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; background: #f5f5f5; flex-shrink: 0; }
@@ -66,8 +48,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .row-title { font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .row-meta  { font-size: 11px; color: #888; margin-top: 2px; }
     .row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
-
-    /* ── LISTING ROW ── */
     .listing-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #f8f8f8; }
     .listing-row:last-child { border-bottom: none; }
     .listing-img  { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; background: #f5f5f5; flex-shrink: 0; }
@@ -81,44 +61,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .btn-pause  { background: #fff0eb; color: #e8450a; }
     .btn-active { background: #f0fff4; color: #1a7a4a; }
     .btn-del    { background: #fff5f5; color: #e53e3e; }
-
-    /* ── REVENUE CHART ── */
     .bar-chart { display: flex; gap: 6px; align-items: flex-end; height: 100px; padding: 0 2px; }
     .bar-col   { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
     .bar       { width: 100%; background: #e8450a; border-radius: 4px 4px 0 0; min-height: 4px; }
     .bar-label { font-size: 9px; color: #888; }
     .bar-val   { font-size: 9px; color: #333; font-weight: 700; }
-
-    /* ── TOOLBAR ── */
     .toolbar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .search-inp { flex: 1; min-width: 150px; padding: 9px 13px; border: 1.5px solid #e5e5e5; border-radius: 8px; font-size: 14px; outline: none; }
     .search-inp:focus { border-color: #e8450a; }
     .filter-sel { padding: 9px 12px; border: 1.5px solid #e5e5e5; border-radius: 8px; font-size: 14px; background: #fff; outline: none; }
-
-    /* ── FILTER PILL TABS ── */
     .ftabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .ftabs::-webkit-scrollbar { display: none; }
     .ftab  { padding: 6px 14px; border-radius: 50px; border: 1.5px solid #e5e5e5; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; background: #fff; color: #666; }
     .ftab.active { background: #e8450a; color: #fff; border-color: #e8450a; }
-
-    /* ── PERFORMANCE ── */
     .level-badge { display: inline-block; padding: 6px 18px; border-radius: 50px; font-size: 14px; font-weight: 900; margin-bottom: 8px; }
     .level-gold   { background: #fef9c3; color: #854d0e; border: 2px solid #fde047; }
     .level-silver { background: #f1f5f9; color: #475569; border: 2px solid #cbd5e1; }
     .level-bronze { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
-
-    /* ── PROFILE FORM ── */
     .form-row { margin-bottom: 14px; }
     .form-lbl { font-size: 12px; font-weight: 600; color: #888; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .4px; }
     .form-inp { width: 100%; padding: 10px 13px; border: 1.5px solid #e5e5e5; border-radius: 8px; font-size: 14px; outline: none; }
     .form-inp:focus { border-color: #e8450a; }
-
-    /* ── MODAL ── */
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
     .modal-overlay.open { display: flex; }
     .modal { background: #fff; border-radius: 16px; padding: 24px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; }
-
-    /* ── MOBILE ── */
     @media (max-width: 540px) {
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .dash-actions { flex-wrap: wrap; }
@@ -127,48 +93,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <main>
     <div class="dash">
-
-      <!-- PAGE HEADER -->
       <div class="dash-head">
         <div>
           <div class="dash-title" id="dashTitle">🏪 Seller Dashboard</div>
           <div class="dash-subtitle" id="dashSubtitle"></div>
         </div>
         <div class="dash-actions">
-          <a id="newListingBtn" href={`${base}/seller/new-product`} class="btn-new">➕ New Listing</a>
+          <a href={`${base}/seller/new-product`} class="btn-new">➕ New Listing</a>
           <button id="signOutBtn" class="btn-out">Sign Out</button>
         </div>
       </div>
 
-      <!-- AUTH NOTICE -->
-      <div id="authNotice" style="display:none;padding:12px 16px;background:#fffbe6;border:1px solid #ffe58f;border-radius:12px;margin-bottom:16px;font-size:14px;">
-        Demo mode — <a id="authNoticeLink" href="#" style="color:#e8450a;font-weight:700;">sign in</a> to see your real data.
-      </div>
-
-      <!-- WHATSAPP STRIP -->
       <div id="waStrip" style="margin-bottom:16px;"></div>
 
-      <!-- KPI STRIP -->
       <div class="kpi-strip">
-        <div class="kpi-card">
-          <div class="kpi-num" id="kpiShip">—</div>
-          <div class="kpi-label">Orders to Ship</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num" style="color:#1a7a4a;" id="kpi30Sales">—</div>
-          <div class="kpi-label">30-Day Sales</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num" id="kpiActiveListings">—</div>
-          <div class="kpi-label">Active Listings</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num" id="kpiContacts">—</div>
-          <div class="kpi-label">Total Orders</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiShip">—</div><div class="kpi-label">Orders to Ship</div></div>
+        <div class="kpi-card"><div class="kpi-num" style="color:#1a7a4a;" id="kpi30Sales">—</div><div class="kpi-label">30-Day Sales</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiActiveListings">—</div><div class="kpi-label">Active Listings</div></div>
+        <div class="kpi-card"><div class="kpi-num" id="kpiContacts">—</div><div class="kpi-label">Total Orders</div></div>
       </div>
 
-      <!-- TABS -->
       <div class="tab-row">
         <button class="tab-btn active" data-tab="overview">Overview</button>
         <button class="tab-btn" data-tab="orders">Orders</button>
@@ -179,7 +123,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <button class="tab-btn" data-tab="profile">Profile</button>
       </div>
 
-      <!-- OVERVIEW -->
       <div class="tab-panel active" id="panel-overview">
         <div class="two-col">
           <div>
@@ -197,13 +140,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </div>
           <div>
             <div class="card">
-              <div class="card-header">
-                <span class="card-title">📊 Sales (Last 7 Days)</span>
-                <span id="overviewRevenueTotal" style="font-size:13px;font-weight:700;color:#e8450a;"></span>
-              </div>
-              <div class="card-body">
-                <div class="bar-chart" id="revenueChart"></div>
-              </div>
+              <div class="card-header"><span class="card-title">📊 Sales (Last 7 Days)</span><span id="overviewRevenueTotal" style="font-size:13px;font-weight:700;color:#e8450a;"></span></div>
+              <div class="card-body"><div class="bar-chart" id="revenueChart"></div></div>
             </div>
             <div class="card">
               <div class="card-header"><span class="card-title">🏥 Listing Health</span></div>
@@ -216,8 +154,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div class="card">
               <div class="card-header"><span class="card-title">⚡ Quick Actions</span></div>
               <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
-                <a id="qaNewListing" href={`${base}/seller/new-product`} style="display:block;padding:10px 16px;background:#e8450a;color:#fff;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;text-align:center;">➕ New Listing</a>
-                <a id="qaViewStore" href={`${base}/`} style="display:block;padding:10px 16px;background:#f5f5f5;color:#333;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;text-align:center;">🏪 View Store</a>
+                <a href={`${base}/seller/new-product`} style="display:block;padding:10px 16px;background:#e8450a;color:#fff;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;text-align:center;">➕ New Listing</a>
+                <a href={`${base}/`} style="display:block;padding:10px 16px;background:#f5f5f5;color:#333;border-radius:10px;font-weight:700;font-size:13px;text-decoration:none;text-align:center;">🏪 View Store</a>
                 <button onclick="window.switchTab('performance')" style="padding:10px 16px;background:#f5f5f5;color:#333;border-radius:10px;font-weight:700;font-size:13px;border:none;cursor:pointer;width:100%;">📈 Performance</button>
               </div>
             </div>
@@ -225,7 +163,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <!-- ORDERS -->
       <div class="tab-panel" id="panel-orders">
         <div class="card">
           <div class="card-header"><span class="card-title">📦 Orders</span></div>
@@ -237,48 +174,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <button class="ftab" data-filter="shipped">🚚 Shipped</button>
               <button class="ftab" data-filter="delivered">🎉 Delivered</button>
             </div>
-            <div id="ordersEmpty" style="display:none;text-align:center;padding:40px;color:#888;">
-              <div style="font-size:48px;margin-bottom:12px;">🛒</div>
-              <p>No orders yet.</p>
-            </div>
+            <div id="ordersEmpty" style="display:none;text-align:center;padding:40px;color:#888;"><div style="font-size:48px;margin-bottom:12px;">🛒</div><p>No orders yet.</p></div>
             <div id="ordersList"></div>
           </div>
         </div>
       </div>
 
-      <!-- LISTINGS -->
       <div class="tab-panel" id="panel-listings">
         <div class="card">
           <div class="card-header">
             <span class="card-title">📋 My Listings</span>
-            <a id="listingsNewBtn" href={`${base}/seller/new-product`} class="btn-new" style="font-size:12px;padding:7px 12px;">➕ New</a>
+            <a href={`${base}/seller/new-product`} class="btn-new" style="font-size:12px;padding:7px 12px;">➕ New</a>
           </div>
           <div class="card-body">
             <div class="toolbar">
               <input id="searchListings" class="search-inp" type="text" placeholder="Search listings…" />
-              <select id="filterStatus" class="filter-sel">
-                <option value="all">All</option>
-                <option value="active">Active</option>
-                <option value="inactive">Inactive</option>
-              </select>
+              <select id="filterStatus" class="filter-sel"><option value="all">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
             </div>
             <div id="listingsEmpty" style="display:none;text-align:center;padding:40px;color:#888;">
               <div style="font-size:48px;margin-bottom:12px;">📦</div>
               <div style="font-size:17px;font-weight:700;color:#333;margin-bottom:8px;">No listings yet</div>
-              <a id="addFirstProductLink" href={`${base}/seller/new-product`} style="display:inline-block;padding:11px 24px;background:#e8450a;color:#fff;border-radius:50px;font-weight:700;">+ Add First Product</a>
+              <a href={`${base}/seller/new-product`} style="display:inline-block;padding:11px 24px;background:#e8450a;color:#fff;border-radius:50px;font-weight:700;">+ Add First Product</a>
             </div>
             <div id="listingsGrid"></div>
           </div>
         </div>
       </div>
 
-      <!-- PERFORMANCE -->
       <div class="tab-panel" id="panel-performance">
         <div class="card">
           <div class="card-header"><span class="card-title">🏆 Seller Level</span></div>
           <div class="card-body">
             <div id="sellerLevelBadge" class="level-badge level-bronze">🥉 Bronze Seller</div>
-            <p style="font-size:12px;color:#888;margin:0;">Based on delivered orders: &gt;50 = Gold, &gt;10 = Silver</p>
+            <p style="font-size:12px;color:#888;margin:0;">Delivered orders: &gt;50 = Gold, &gt;10 = Silver</p>
           </div>
         </div>
         <div class="kpi-strip" style="margin-bottom:16px;">
@@ -287,46 +215,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <div class="kpi-card"><div class="kpi-num" id="perfAvgOrder">—</div><div class="kpi-label">Avg Order</div></div>
           <div class="kpi-card"><div class="kpi-num" style="color:#1a7a4a;" id="perfRevenue">—</div><div class="kpi-label">Total Revenue</div></div>
         </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">📊 Sales (Last 7 Days)</span></div>
-          <div class="card-body"><div class="bar-chart" id="perfChart"></div></div>
-        </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">🥇 Top Products</span></div>
-          <div class="card-body" style="padding:0 18px;"><div id="topProducts">Loading…</div></div>
-        </div>
+        <div class="card"><div class="card-header"><span class="card-title">📊 Sales (Last 7 Days)</span></div><div class="card-body"><div class="bar-chart" id="perfChart"></div></div></div>
+        <div class="card"><div class="card-header"><span class="card-title">🥇 Top Products</span></div><div class="card-body" style="padding:0 18px;"><div id="topProducts">Loading…</div></div></div>
       </div>
 
-      <!-- PAYMENTS -->
       <div class="tab-panel" id="panel-payments">
         <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px;">
           <div class="kpi-card"><div class="kpi-num" style="color:#1a7a4a;" id="payEstEarnings">—</div><div class="kpi-label">Est. Earnings</div></div>
           <div class="kpi-card"><div class="kpi-num" id="payPending">—</div><div class="kpi-label">Pending</div></div>
           <div class="kpi-card"><div class="kpi-num" id="payTotalOrders">—</div><div class="kpi-label">Total Orders</div></div>
         </div>
-        <div class="card">
-          <div class="card-header"><span class="card-title">💳 Order Breakdown</span></div>
-          <div style="padding:0 18px;"><div id="paymentsBreakdown">Loading…</div></div>
-        </div>
-        <div class="card">
-          <div class="card-body" style="background:#fafafa;border-radius:10px;">
-            <p style="font-size:14px;color:#555;margin:0;">💡 Payments are handled directly between buyer and seller via WhatsApp. Kebay does not process or hold funds.</p>
-          </div>
-        </div>
+        <div class="card"><div class="card-header"><span class="card-title">💳 Order Breakdown</span></div><div style="padding:0 18px;"><div id="paymentsBreakdown">Loading…</div></div></div>
+        <div class="card"><div class="card-body"><p style="font-size:14px;color:#555;margin:0;">💡 Payments are handled directly between buyer and seller via WhatsApp.</p></div></div>
       </div>
 
-      <!-- MARKETING -->
       <div class="tab-panel" id="panel-marketing">
-        <div class="card">
-          <div class="card-header"><span class="card-title">💚 Share on WhatsApp</span></div>
-          <div style="padding:0 18px;"><div id="marketingWa">Loading…</div></div>
-        </div>
+        <div class="card"><div class="card-header"><span class="card-title">💚 Share on WhatsApp</span></div><div style="padding:0 18px;"><div id="marketingWa">Loading…</div></div></div>
         <div class="card">
           <div class="card-header"><span class="card-title">🚀 Tips for Kenyan Sellers</span></div>
           <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
-            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>📸 Great Photos Sell</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Natural light, clean background. Buyers browse on mobile — make the first photo count.</p></div>
-            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>💬 Reply Fast on WhatsApp</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Reply within 1 hour. Buyers contact multiple sellers — first to respond wins the sale.</p></div>
-            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>🏷️ Competitive Pricing</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Search Kebay for similar items. Price within 10% of the market and offer delivery.</p></div>
+            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>📸 Great Photos Sell</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Natural light, clean background. First photo is everything on mobile.</p></div>
+            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>💬 Reply Fast on WhatsApp</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Reply within 1 hour. First to respond wins the sale.</p></div>
+            <div style="padding:12px;background:#f9f9f9;border-radius:10px;"><strong>🏷️ Competitive Pricing</strong><p style="font-size:13px;color:#555;margin:5px 0 0;">Price within 10% of similar items. Offer delivery for extra appeal.</p></div>
           </div>
         </div>
         <div class="card">
@@ -338,44 +248,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <!-- PROFILE -->
       <div class="tab-panel" id="panel-profile">
         <div class="card">
           <div class="card-header"><span class="card-title">👤 Your Profile</span></div>
           <div class="card-body" style="max-width:480px;">
-            <div class="form-row">
-              <label class="form-lbl">Full Name</label>
-              <input id="profileName" type="text" class="form-inp" placeholder="Your name" />
-            </div>
+            <div class="form-row"><label class="form-lbl">Full Name</label><input id="profileName" type="text" class="form-inp" placeholder="Your name" /></div>
             <div class="form-row">
               <label class="form-lbl">WhatsApp Number</label>
               <input id="profileWa" type="tel" data-wa-input class="form-inp" placeholder="e.g. 0712345678" />
               <div style="font-size:12px;color:#888;margin-top:4px;">Buyers contact you on this number when they click Buy.</div>
             </div>
-            <div class="form-row">
-              <label class="form-lbl">Role</label>
-              <div id="profileRole" style="padding:11px 14px;background:#f5f5f5;border-radius:8px;font-size:14px;font-weight:600;"></div>
-            </div>
+            <div class="form-row"><label class="form-lbl">Role</label><div id="profileRole" style="padding:11px 14px;background:#f5f5f5;border-radius:8px;font-size:14px;font-weight:600;"></div></div>
             <button id="saveProfile" style="padding:11px 24px;background:#e8450a;color:#fff;border:none;border-radius:50px;font-weight:700;font-size:15px;cursor:pointer;">Save Changes</button>
             <span id="profileSaved" style="display:none;margin-left:12px;font-size:13px;color:#1a7a4a;font-weight:600;">✅ Saved!</span>
           </div>
         </div>
       </div>
 
-      <!-- Hidden state for JS compat -->
-      <div style="display:none;">
-        <span id="statListings"></span>
-        <span id="statActive"></span>
-        <span id="statOrders"></span>
-        <span id="statRevenue"></span>
-        <span id="welcomeName"></span>
-        <span id="revenueTotal"></span>
-      </div>
-
     </div>
   </main>
 
-  <!-- Edit Product Modal -->
   <div id="editProductModal" class="modal-overlay">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
@@ -389,17 +281,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div><label class="form-lbl">Description</label><textarea id="editDesc" class="form-inp" rows="3" style="resize:vertical;"></textarea></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div><label class="form-lbl">Stock</label><input id="editStock" type="number" class="form-inp" /></div>
-          <div>
-            <label class="form-lbl">Category</label>
+          <div><label class="form-lbl">Category</label>
             <select id="editCategory" class="form-inp">
-              <option value="phones">Phones</option>
-              <option value="computers">Computers</option>
-              <option value="fashion">Fashion</option>
-              <option value="home">Home &amp; Garden</option>
-              <option value="motors">Motors</option>
-              <option value="electronics">Electronics</option>
-              <option value="sporting">Sports</option>
-              <option value="gaming">Gaming</option>
+              <option value="phones">Phones</option><option value="computers">Computers</option>
+              <option value="fashion">Fashion</option><option value="home">Home &amp; Garden</option>
+              <option value="motors">Motors</option><option value="electronics">Electronics</option>
+              <option value="sporting">Sports</option><option value="gaming">Gaming</option>
             </select>
           </div>
         </div>
@@ -424,28 +311,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   const B = (window as any).BASE_URL || '';
 
-  (async () => {
-  // ── Auth gate ──
-  const { data: { user: authUser } } = await supabase.auth.getUser();
-  if (!authUser) {
-    document.body.style.overflow = 'hidden';
-    const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;background:#f5f5f5;z-index:9999;display:flex;align-items:center;justify-content:center;';
-    overlay.innerHTML = `
-      <div style="text-align:center;padding:40px;background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,.1);max-width:380px;width:90%;">
-        <div style="font-size:48px;margin-bottom:16px;">🏪</div>
-        <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;">Seller account required</h2>
-        <p style="color:#666;font-size:14px;margin-bottom:24px;">Sign in to your seller account or register as a new seller.</p>
-        <a href="${B}/auth/signin?return=${encodeURIComponent(window.location.pathname)}"
-          style="display:block;padding:14px;background:#e8450a;color:#fff;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:10px;">Sign In</a>
-        <a href="${B}/auth/register?role=seller"
-          style="display:block;padding:14px;background:#f5f5f5;color:#333;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;">Register as Seller</a>
-        <div style="margin-top:16px;"><a href="${B}/" style="color:#888;font-size:13px;">← Back to home</a></div>
-      </div>`;
-    document.body.appendChild(overlay);
-    return;
-  }
-
+  // All helpers at module level — no IIFE, no editor errors
   function ksh(n: number) { return `KSh ${n.toLocaleString('en-KE')}`; }
   function normalizeWA(phone: string) {
     if (!phone) return '';
@@ -456,15 +322,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     return p;
   }
 
-  const statusStyle: Record<string,string> = {
-    pending:'background:#fff9c4;color:#856404;', confirmed:'background:#dbeafe;color:#1d4ed8;',
-    shipped:'background:#ede9fe;color:#7c3aed;', delivered:'background:#dcfce7;color:#15803d;',
+  const statusStyle: Record<string, string> = {
+    pending:   'background:#fff9c4;color:#856404;',
+    confirmed: 'background:#dbeafe;color:#1d4ed8;',
+    shipped:   'background:#ede9fe;color:#7c3aed;',
+    delivered: 'background:#dcfce7;color:#15803d;',
   };
-  const statusIcon: Record<string,string> = { pending:'⏳', confirmed:'✅', shipped:'🚚', delivered:'🎉' };
+  const statusIcon: Record<string, string> = { pending:'⏳', confirmed:'✅', shipped:'🚚', delivered:'🎉' };
 
-  const demoProducts = DEMO_PRODUCTS.slice(0,3).map(p => ({
-    id:p.id, title:p.title, price:p.price, description:p.description,
-    images:p.images, category:p.category, stock:p.stock, is_active:true,
+  const demoProducts = DEMO_PRODUCTS.slice(0, 3).map(p => ({
+    id: p.id, title: p.title, price: p.price, description: p.description,
+    images: p.images, category: p.category, stock: p.stock, is_active: true,
   }));
   const demoOrders = [
     { id:'ord-001', products:{ title:DEMO_PRODUCTS[0].title, images:DEMO_PRODUCTS[0].images, price:DEMO_PRODUCTS[0].price }, quantity:1, status:'pending',   buyer_wa:DEMO_PRODUCTS[0].seller.whatsapp },
@@ -474,256 +342,267 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   let allProducts: any[] = [];
   let allOrders:   any[] = [];
+  let currentUserId = '';
+  let orderFilter = 'all';
 
-  // ── KPIs ──
   function updateKPIs() {
-    const pending = allOrders.filter((o:any) => o.status==='pending').length;
-    const ago30 = new Date(); ago30.setDate(ago30.getDate()-30);
-    const sales30 = allOrders.filter((o:any) => o.status==='delivered' && new Date(o.created_at)>=ago30).reduce((s:number,o:any)=>s+(o.products?.price||0)*o.quantity,0);
-    const active = allProducts.filter((p:any) => p.is_active).length;
-    document.getElementById('kpiShip')!.textContent = String(pending);
-    document.getElementById('kpi30Sales')!.textContent = sales30>0 ? ksh(sales30) : 'KSh 0';
-    document.getElementById('kpiActiveListings')!.textContent = String(active);
-    document.getElementById('kpiContacts')!.textContent = String(allOrders.length);
+    const pending = allOrders.filter((o: any) => o.status === 'pending').length;
+    const ago30 = new Date(); ago30.setDate(ago30.getDate() - 30);
+    const sales30 = allOrders
+      .filter((o: any) => o.status === 'delivered' && new Date(o.created_at) >= ago30)
+      .reduce((s: number, o: any) => s + (o.products?.price || 0) * o.quantity, 0);
+    const active = allProducts.filter((p: any) => p.is_active).length;
+    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('kpiShip', String(pending));
+    set('kpi30Sales', sales30 > 0 ? ksh(sales30) : 'KSh 0');
+    set('kpiActiveListings', String(active));
+    set('kpiContacts', String(allOrders.length));
   }
 
-  // ── Listings ──
   function renderListings(prods: any[]) {
-    const grid  = document.getElementById('listingsGrid')!;
-    const empty = document.getElementById('listingsEmpty')!;
-    const search = (document.getElementById('searchListings') as HTMLInputElement).value.toLowerCase();
-    const sf = (document.getElementById('filterStatus') as HTMLSelectElement).value;
-    const filtered = prods.filter(p => p.title.toLowerCase().includes(search) && (sf==='all'||(sf==='active'?p.is_active:!p.is_active)));
-    if (!filtered.length) { empty.style.display='block'; grid.innerHTML=''; return; }
+    const grid  = document.getElementById('listingsGrid');
+    const empty = document.getElementById('listingsEmpty');
+    if (!grid || !empty) return;
+    const search = (document.getElementById('searchListings') as HTMLInputElement)?.value.toLowerCase() || '';
+    const sf     = (document.getElementById('filterStatus')    as HTMLSelectElement)?.value || 'all';
+    const filtered = prods.filter((p: any) =>
+      p.title.toLowerCase().includes(search) &&
+      (sf === 'all' || (sf === 'active' ? p.is_active : !p.is_active))
+    );
+    if (!filtered.length) { empty.style.display = 'block'; grid.innerHTML = ''; return; }
     empty.style.display = 'none';
-    grid.innerHTML = filtered.map(p => `
+    grid.innerHTML = filtered.map((p: any) => `
       <div class="listing-row">
-        <img src="${p.images?.[0]||'https://picsum.photos/seed/product/200/200'}" class="listing-img" />
+        <img src="${p.images?.[0] || 'https://picsum.photos/seed/product/200/200'}" class="listing-img" />
         <div class="listing-info">
           <div class="listing-name">${p.title}</div>
           <div class="listing-price">${ksh(p.price)}</div>
           <div class="listing-meta">📂 ${p.category} · 📦 ${p.stock} in stock
-            <span class="pill" style="margin-left:6px;${p.is_active?'background:#dcfce7;color:#15803d;':'background:#f5f5f5;color:#999;'}">${p.is_active?'● Active':'○ Off'}</span>
+            <span class="pill" style="margin-left:6px;${p.is_active ? 'background:#dcfce7;color:#15803d;' : 'background:#f5f5f5;color:#999;'}">${p.is_active ? '● Active' : '○ Off'}</span>
           </div>
           <div class="listing-btns">
-            <button class="btn-s btn-edit" onclick="window._editProduct('${p.id}')">✏️ Edit</button>
-            <button class="btn-s ${p.is_active?'btn-pause':'btn-active'}" onclick="window._toggleActive('${p.id}',${p.is_active})">${p.is_active?'⏸ Pause':'▶ Activate'}</button>
-            <button class="btn-s btn-del" onclick="window._deleteProduct('${p.id}')">🗑</button>
+            <button class="btn-s btn-edit"   onclick="window._editProduct('${p.id}')">✏️ Edit</button>
+            <button class="btn-s ${p.is_active ? 'btn-pause' : 'btn-active'}" onclick="window._toggleActive('${p.id}',${p.is_active})">${p.is_active ? '⏸ Pause' : '▶ Activate'}</button>
+            <button class="btn-s btn-del"    onclick="window._deleteProduct('${p.id}')">🗑</button>
           </div>
         </div>
       </div>`).join('');
   }
 
-  // ── Orders ──
-  let orderFilter = 'all';
   function renderOrders() {
-    const list  = document.getElementById('ordersList')!;
-    const empty = document.getElementById('ordersEmpty')!;
-    const filtered = orderFilter==='all' ? allOrders : allOrders.filter(o=>o.status===orderFilter);
-    if (!filtered.length) { empty.style.display='block'; list.innerHTML=''; return; }
+    const list  = document.getElementById('ordersList');
+    const empty = document.getElementById('ordersEmpty');
+    if (!list || !empty) return;
+    const filtered = orderFilter === 'all' ? allOrders : allOrders.filter((o: any) => o.status === orderFilter);
+    if (!filtered.length) { empty.style.display = 'block'; list.innerHTML = ''; return; }
     empty.style.display = 'none';
-    list.innerHTML = filtered.map(o => `
+    list.innerHTML = filtered.map((o: any) => `
       <div class="row">
-        <img src="${o.products?.images?.[0]||'https://picsum.photos/56'}" class="row-img" />
+        <img src="${o.products?.images?.[0] || 'https://picsum.photos/56'}" class="row-img" />
         <div class="row-info">
-          <div class="row-title">${o.products?.title||'Product'}</div>
-          <div class="row-meta">Qty: ${o.quantity} · <strong>${ksh((o.products?.price||0)*o.quantity)}</strong></div>
+          <div class="row-title">${o.products?.title || 'Product'}</div>
+          <div class="row-meta">Qty: ${o.quantity} · <strong>${ksh((o.products?.price || 0) * o.quantity)}</strong></div>
           <div class="row-meta" style="font-size:11px;">Order #${o.id.toString().slice(-8).toUpperCase()}</div>
         </div>
         <div class="row-right">
-          <span class="pill" style="${statusStyle[o.status]||''}">${statusIcon[o.status]||''} ${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>
+          <span class="pill" style="${statusStyle[o.status] || ''}">${statusIcon[o.status] || ''} ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span>
           <select onchange="window._updateStatus('${o.id}',this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #ddd;font-size:11px;cursor:pointer;">
-            ${['pending','confirmed','shipped','delivered'].map(s=>`<option value="${s}" ${o.status===s?'selected':''}>${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+            ${['pending', 'confirmed', 'shipped', 'delivered'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`).join('')}
           </select>
-          ${o.buyer_wa?`<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:12px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>`:''}
+          ${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:12px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}
         </div>
       </div>`).join('');
   }
 
-  // ── Revenue chart ──
   function renderRevenueChart() {
-    ['revenueChart','perfChart'].forEach(id => {
-      const chart = document.getElementById(id); if (!chart) return;
-      const days: {label:string;count:number}[] = [];
-      for (let i=6;i>=0;i--) {
-        const d=new Date(); d.setDate(d.getDate()-i);
-        days.push({ label:d.toLocaleDateString('en-KE',{weekday:'short'}), count:allOrders.filter(o=>o.created_at?.startsWith(d.toISOString().slice(0,10))).length });
+    ['revenueChart', 'perfChart'].forEach(chartId => {
+      const chart = document.getElementById(chartId);
+      if (!chart) return;
+      const days: { label: string; count: number }[] = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push({
+          label: d.toLocaleDateString('en-KE', { weekday: 'short' }),
+          count: allOrders.filter((o: any) => o.created_at?.startsWith(d.toISOString().slice(0, 10))).length,
+        });
       }
-      if (!days.some(d=>d.count>0)) [3,1,5,2,4,0,3].forEach((v,i)=>{days[i].count=v;});
-      const max=Math.max(...days.map(d=>d.count),1);
-      const total=days.reduce((s,d)=>s+d.count,0);
-      document.getElementById('overviewRevenueTotal')!.textContent = total+' orders';
-      document.getElementById('revenueTotal')!.textContent = total+' orders';
-      chart.innerHTML=days.map(d=>`<div class="bar-col"><div class="bar-val">${d.count}</div><div class="bar" style="height:${Math.round((d.count/max)*100)}%;"></div><div class="bar-label">${d.label}</div></div>`).join('');
+      if (!days.some(d => d.count > 0)) [3, 1, 5, 2, 4, 0, 3].forEach((v, i) => { days[i].count = v; });
+      const max   = Math.max(...days.map(d => d.count), 1);
+      const total = days.reduce((s, d) => s + d.count, 0);
+      const ovRev = document.getElementById('overviewRevenueTotal');
+      if (ovRev) ovRev.textContent = total + ' orders';
+      chart.innerHTML = days.map(d => `
+        <div class="bar-col">
+          <div class="bar-val">${d.count}</div>
+          <div class="bar" style="height:${Math.round((d.count / max) * 100)}%;"></div>
+          <div class="bar-label">${d.label}</div>
+        </div>`).join('');
     });
   }
 
-  // ── Overview ──
   function updateOverview() {
-    const tasksEl = document.getElementById('tasksAlerts')!;
-    const pendingO = allOrders.filter(o=>o.status==='pending');
-    const lowStock = allProducts.filter(p=>p.is_active && p.stock<=2);
-    let html = '';
-    pendingO.slice(0,3).forEach(o => {
-      html += `<div class="row"><img src="${o.products?.images?.[0]||'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title||'Product'}</div><div class="row-meta">Buyer contacted · Qty ${o.quantity}</div></div><div class="row-right"><span class="pill pill-pending">⏳ Pending</span>${o.buyer_wa?`<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>`:''}</div></div>`;
-    });
-    lowStock.forEach(p => {
-      html += `<div class="row"><span style="font-size:20px;">⚠️</span><div class="row-info"><div class="row-title">${p.title}</div><div class="row-meta">Low stock: ${p.stock} remaining</div></div></div>`;
-    });
-    if (!html) html = '<div style="padding:20px;text-align:center;color:#888;">✅ No urgent tasks</div>';
-    tasksEl.innerHTML = html;
+    const tasksEl   = document.getElementById('tasksAlerts');
+    const ovOrders  = document.getElementById('overviewOrders');
+    const hActive   = document.getElementById('healthActive');
+    const hPaused   = document.getElementById('healthPaused');
+    const hOut      = document.getElementById('healthOutStock');
 
-    const ovOrders = document.getElementById('overviewOrders')!;
-    const last5 = allOrders.slice(0,5);
-    if (!last5.length) { ovOrders.innerHTML='<div style="padding:20px;text-align:center;color:#888;">No orders yet</div>'; }
-    else { ovOrders.innerHTML = last5.map(o=>`<div class="row"><img src="${o.products?.images?.[0]||'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title||'Product'}</div><div class="row-meta">#${o.id.toString().slice(-8).toUpperCase()} · ${ksh((o.products?.price||0)*o.quantity)}</div></div><div class="row-right"><span class="pill pill-${o.status}">${statusIcon[o.status]||''} ${o.status.charAt(0).toUpperCase()+o.status.slice(1)}</span>${o.buyer_wa?`<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 9px;border-radius:50px;font-weight:600;">💬</a>`:''}</div></div>`).join(''); }
+    if (tasksEl) {
+      const pendingO = allOrders.filter((o: any) => o.status === 'pending');
+      const lowStock = allProducts.filter((p: any) => p.is_active && p.stock <= 2);
+      let html = '';
+      pendingO.slice(0, 3).forEach((o: any) => {
+        html += `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">Buyer contacted · Qty ${o.quantity}</div></div><div class="row-right"><span class="pill pill-pending">⏳ Pending</span>${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}</div></div>`;
+      });
+      lowStock.forEach((p: any) => {
+        html += `<div class="row"><span style="font-size:20px;">⚠️</span><div class="row-info"><div class="row-title">${p.title}</div><div class="row-meta">Low stock: ${p.stock} remaining</div></div></div>`;
+      });
+      tasksEl.innerHTML = html || '<div style="padding:20px;text-align:center;color:#888;">✅ No urgent tasks</div>';
+    }
 
-    const active=allProducts.filter(p=>p.is_active).length;
-    document.getElementById('healthActive')!.textContent=String(active);
-    document.getElementById('healthPaused')!.textContent=String(allProducts.filter(p=>!p.is_active).length);
-    document.getElementById('healthOutStock')!.textContent=String(allProducts.filter(p=>p.stock===0).length);
+    if (ovOrders) {
+      const last5 = allOrders.slice(0, 5);
+      ovOrders.innerHTML = last5.length
+        ? last5.map((o: any) => `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">#${o.id.toString().slice(-8).toUpperCase()} · ${ksh((o.products?.price || 0) * o.quantity)}</div></div><div class="row-right"><span class="pill pill-${o.status}">${statusIcon[o.status] || ''} ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span>${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 9px;border-radius:50px;font-weight:600;">💬</a>` : ''}</div></div>`).join('')
+        : '<div style="padding:20px;text-align:center;color:#888;">No orders yet</div>';
+    }
+
+    if (hActive)  hActive.textContent  = String(allProducts.filter((p: any) => p.is_active).length);
+    if (hPaused)  hPaused.textContent  = String(allProducts.filter((p: any) => !p.is_active).length);
+    if (hOut)     hOut.textContent     = String(allProducts.filter((p: any) => p.stock === 0).length);
   }
 
-  // ── Performance ──
   function updatePerformance() {
-    const delivered=allOrders.filter(o=>o.status==='delivered');
-    const totalRev=delivered.reduce((s:number,o:any)=>s+(o.products?.price||0)*o.quantity,0);
-    const pct=allOrders.length>0?Math.round((delivered.length/allOrders.length)*100):0;
-    const avg=delivered.length>0?Math.round(totalRev/delivered.length):0;
-    const badge=document.getElementById('sellerLevelBadge')!;
-    if (delivered.length>50){badge.className='level-badge level-gold';badge.textContent='🥇 Gold Seller';}
-    else if (delivered.length>10){badge.className='level-badge level-silver';badge.textContent='🥈 Silver Seller';}
-    else {badge.className='level-badge level-bronze';badge.textContent='🥉 Bronze Seller';}
-    document.getElementById('perfTotalOrders')!.textContent=String(allOrders.length);
-    document.getElementById('perfDeliveredPct')!.textContent=pct+'%';
-    document.getElementById('perfAvgOrder')!.textContent=avg>0?ksh(avg):'—';
-    document.getElementById('perfRevenue')!.textContent=totalRev>0?ksh(totalRev):'—';
-    const counts:Record<string,{title:string;count:number}>={};
-    allOrders.forEach(o=>{const id=String(o.product_id||o.id);if(!counts[id])counts[id]={title:o.products?.title||'Product',count:0};counts[id].count++;});
-    const sorted=Object.values(counts).sort((a,b)=>b.count-a.count).slice(0,5);
-    document.getElementById('topProducts')!.innerHTML=sorted.length?'<table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="text-align:left;padding:8px 0;color:#888;font-size:11px;">PRODUCT</th><th style="text-align:right;color:#888;font-size:11px;">ORDERS</th></tr></thead><tbody>'+sorted.map(p=>`<tr style="border-top:1px solid #f5f5f5;"><td style="padding:8px 0;font-weight:600;">${p.title}</td><td style="text-align:right;font-weight:700;">${p.count}</td></tr>`).join('')+'</tbody></table>':'<div style="padding:16px 0;color:#888;text-align:center;">No orders yet</div>';
+    const delivered = allOrders.filter((o: any) => o.status === 'delivered');
+    const totalRev  = delivered.reduce((s: number, o: any) => s + (o.products?.price || 0) * o.quantity, 0);
+    const pct = allOrders.length > 0 ? Math.round((delivered.length / allOrders.length) * 100) : 0;
+    const avg = delivered.length  > 0 ? Math.round(totalRev / delivered.length) : 0;
+    const badge = document.getElementById('sellerLevelBadge');
+    if (badge) {
+      if      (delivered.length > 50) { badge.className = 'level-badge level-gold';   badge.textContent = '🥇 Gold Seller'; }
+      else if (delivered.length > 10) { badge.className = 'level-badge level-silver'; badge.textContent = '🥈 Silver Seller'; }
+      else                             { badge.className = 'level-badge level-bronze'; badge.textContent = '🥉 Bronze Seller'; }
+    }
+    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('perfTotalOrders',  String(allOrders.length));
+    set('perfDeliveredPct', pct + '%');
+    set('perfAvgOrder',     avg > 0 ? ksh(avg) : '—');
+    set('perfRevenue',      totalRev > 0 ? ksh(totalRev) : '—');
+    const counts: Record<string, { title: string; count: number }> = {};
+    allOrders.forEach((o: any) => {
+      const id = String(o.product_id || o.id);
+      if (!counts[id]) counts[id] = { title: o.products?.title || 'Product', count: 0 };
+      counts[id].count++;
+    });
+    const sorted = Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 5);
+    const topEl = document.getElementById('topProducts');
+    if (topEl) topEl.innerHTML = sorted.length
+      ? '<table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr><th style="text-align:left;padding:8px 0;color:#888;font-size:11px;">PRODUCT</th><th style="text-align:right;color:#888;font-size:11px;">ORDERS</th></tr></thead><tbody>' + sorted.map(p => `<tr style="border-top:1px solid #f5f5f5;"><td style="padding:8px 0;font-weight:600;">${p.title}</td><td style="text-align:right;font-weight:700;">${p.count}</td></tr>`).join('') + '</tbody></table>'
+      : '<div style="padding:16px 0;color:#888;text-align:center;">No orders yet</div>';
   }
 
-  // ── Payments ──
   function updatePayments() {
-    const earnings=allOrders.filter(o=>o.status==='delivered').reduce((s:number,o:any)=>s+(o.products?.price||0)*o.quantity,0);
-    const pending=allOrders.filter(o=>['confirmed','shipped'].includes(o.status)).reduce((s:number,o:any)=>s+(o.products?.price||0)*o.quantity,0);
-    document.getElementById('payEstEarnings')!.textContent=earnings>0?ksh(earnings):'KSh 0';
-    document.getElementById('payPending')!.textContent=pending>0?ksh(pending):'KSh 0';
-    document.getElementById('payTotalOrders')!.textContent=String(allOrders.length);
-    document.getElementById('paymentsBreakdown')!.innerHTML=['pending','confirmed','shipped','delivered'].map(s=>{
-      const rows=allOrders.filter(o=>o.status===s);
-      const total=rows.reduce((sum:number,o:any)=>sum+(o.products?.price||0)*o.quantity,0);
-      return `<div class="row"><div class="row-info"><span class="pill pill-${s}">${s.charAt(0).toUpperCase()+s.slice(1)}</span></div><div class="row-right" style="flex-direction:row;gap:12px;"><span style="font-size:13px;color:#888;">${rows.length} orders</span><strong style="font-size:13px;">${ksh(total)}</strong></div></div>`;
+    const earnings = allOrders.filter((o: any) => o.status === 'delivered').reduce((s: number, o: any) => s + (o.products?.price || 0) * o.quantity, 0);
+    const pending  = allOrders.filter((o: any) => ['confirmed', 'shipped'].includes(o.status)).reduce((s: number, o: any) => s + (o.products?.price || 0) * o.quantity, 0);
+    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('payEstEarnings',  earnings > 0 ? ksh(earnings) : 'KSh 0');
+    set('payPending',      pending  > 0 ? ksh(pending)  : 'KSh 0');
+    set('payTotalOrders',  String(allOrders.length));
+    const breakdown = document.getElementById('paymentsBreakdown');
+    if (breakdown) breakdown.innerHTML = ['pending', 'confirmed', 'shipped', 'delivered'].map(s => {
+      const rows  = allOrders.filter((o: any) => o.status === s);
+      const total = rows.reduce((sum: number, o: any) => sum + (o.products?.price || 0) * o.quantity, 0);
+      return `<div class="row"><div class="row-info"><span class="pill pill-${s}">${s.charAt(0).toUpperCase() + s.slice(1)}</span></div><div class="row-right" style="flex-direction:row;gap:12px;"><span style="font-size:13px;color:#888;">${rows.length} orders</span><strong style="font-size:13px;">${ksh(total)}</strong></div></div>`;
     }).join('');
   }
 
-  // ── Marketing ──
   function updateMarketing() {
-    const active=allProducts.filter(p=>p.is_active);
-    document.getElementById('marketingWa')!.innerHTML=active.length?active.map(p=>{
-      const url=encodeURIComponent(window.location.origin+B+'/product/'+p.id);
-      const text=encodeURIComponent('Check out: '+p.title+' — '+decodeURIComponent(url));
-      return `<div class="row"><img src="${p.images?.[0]||'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${p.title}</div><div class="row-meta">${ksh(p.price)}</div></div><a href="https://wa.me/?text=${text}" target="_blank" style="padding:7px 13px;background:#25D366;color:#fff;border-radius:50px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">Share</a></div>`;
-    }).join(''):'<div style="padding:16px 0;color:#888;text-align:center;">No active listings to share</div>';
-    const storeUrl=window.location.origin+B+'/search';
-    document.getElementById('storeLinkUrl')!.textContent=storeUrl;
-    const copyBtn=document.getElementById('copyStoreLinkBtn')!;
-    copyBtn.onclick=()=>{navigator.clipboard.writeText(storeUrl);copyBtn.textContent='✅ Copied!';setTimeout(()=>{copyBtn.textContent='Copy';},2000);};
+    const active = allProducts.filter((p: any) => p.is_active);
+    const waEl   = document.getElementById('marketingWa');
+    if (waEl) waEl.innerHTML = active.length
+      ? active.map((p: any) => {
+          const url  = encodeURIComponent(window.location.origin + B + '/product/' + p.id);
+          const text = encodeURIComponent('Check out: ' + p.title + ' — ' + decodeURIComponent(url));
+          return `<div class="row"><img src="${p.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${p.title}</div><div class="row-meta">${ksh(p.price)}</div></div><a href="https://wa.me/?text=${text}" target="_blank" style="padding:7px 13px;background:#25D366;color:#fff;border-radius:50px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">Share</a></div>`;
+        }).join('')
+      : '<div style="padding:16px 0;color:#888;text-align:center;">No active listings to share</div>';
+    const storeUrl  = window.location.origin + B + '/search';
+    const urlEl     = document.getElementById('storeLinkUrl');
+    const copyBtn   = document.getElementById('copyStoreLinkBtn');
+    if (urlEl)   urlEl.textContent = storeUrl;
+    if (copyBtn) copyBtn.onclick = () => {
+      navigator.clipboard.writeText(storeUrl);
+      copyBtn.textContent = '✅ Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+    };
   }
 
-  // ── WA strip ──
   function renderWaStrip(profile: any) {
-    const strip=document.getElementById('waStrip')!;
-    const wa=profile?.whatsapp_number;
-    if (!profile||!wa) {
-      strip.innerHTML=`<div style="background:#fff9eb;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="font-size:18px;">⚠️</span><div style="flex:1;min-width:180px;font-size:14px;"><strong>Add your WhatsApp number</strong> — buyers contact you here</div><div style="display:flex;gap:8px;align-items:center;"><input id="waInput" type="tel" data-wa-input placeholder="e.g. 0712345678" style="padding:9px 13px;border:1.5px solid #fde68a;border-radius:8px;font-size:14px;outline:none;width:180px;" /><button onclick="window._saveWa()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button></div></div>`;
-      setTimeout(()=>(window as any).kebayUpgradeWAInputs?.(),50);
+    const strip = document.getElementById('waStrip');
+    if (!strip) return;
+    const wa = profile?.whatsapp_number;
+    if (!wa) {
+      strip.innerHTML = `<div style="background:#fff9eb;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="font-size:18px;">⚠️</span><div style="flex:1;min-width:180px;font-size:14px;"><strong>Add your WhatsApp number</strong> — buyers contact you here</div><div style="display:flex;gap:8px;align-items:center;"><input id="waInput" type="tel" data-wa-input placeholder="e.g. 0712345678" style="padding:9px 13px;border:1.5px solid #fde68a;border-radius:8px;font-size:14px;outline:none;width:180px;" /><button onclick="window._saveWa()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button></div></div>`;
+      setTimeout(() => (window as any).kebayUpgradeWAInputs?.(), 50);
     } else {
-      strip.innerHTML=`<div style="background:#f0fff4;border:1px solid #c6f6d5;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="font-size:18px;">📲</span><div style="flex:1;"><div style="font-size:12px;color:#888;font-weight:600;">WhatsApp</div><div style="font-weight:700;font-size:15px;">+${wa}</div></div><button onclick="window._startEditWa()" style="padding:7px 13px;background:#fff;border:1.5px solid #c6f6d5;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">✏️ Edit</button></div><div id="waEditRow" style="display:none;margin-top:8px;gap:8px;flex-wrap:wrap;"><input id="waInputEdit" type="tel" data-wa-input value="${wa}" style="flex:1;min-width:180px;padding:9px 13px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:14px;outline:none;" /><button onclick="window._saveWaEdit()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button></div>`;
-      setTimeout(()=>(window as any).kebayUpgradeWAInputs?.(),50);
+      strip.innerHTML = `<div style="background:#f0fff4;border:1px solid #c6f6d5;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span style="font-size:18px;">📲</span><div style="flex:1;"><div style="font-size:12px;color:#888;font-weight:600;">WhatsApp</div><div style="font-weight:700;font-size:15px;">+${wa}</div></div><button onclick="window._startEditWa()" style="padding:7px 13px;background:#fff;border:1.5px solid #c6f6d5;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">✏️ Edit</button></div><div id="waEditRow" style="display:none;margin-top:8px;gap:8px;flex-wrap:wrap;"><input id="waInputEdit" type="tel" data-wa-input value="${wa}" style="flex:1;min-width:180px;padding:9px 13px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:14px;outline:none;" /><button onclick="window._saveWaEdit()" style="padding:9px 16px;background:#e8450a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;">Save</button></div>`;
+      setTimeout(() => (window as any).kebayUpgradeWAInputs?.(), 50);
     }
   }
 
-  // ── Load dashboard ──
-  async function loadDashboard() {
-    const { data: profile } = await supabase.from('profiles').select('*').eq('id', authUser.id).single();
-    document.getElementById('dashTitle')!.textContent = `🏪 ${profile?.full_name || 'My Store'}`;
-    document.getElementById('dashSubtitle')!.textContent = `Welcome back, ${profile?.full_name || authUser.email} 👋`;
-    renderWaStrip(profile);
-    (document.getElementById('profileName') as HTMLInputElement).value = profile?.full_name || '';
-    (document.getElementById('profileWa') as HTMLInputElement).value   = profile?.whatsapp_number || '';
-    document.getElementById('profileRole')!.textContent = profile?.role==='seller'?'🏪 Seller':profile?.role==='admin'?'⚙️ Admin':'🛍️ Buyer';
-
-    const { data: products } = await supabase.from('products').select('*').eq('seller_id', authUser.id).order('created_at', { ascending: false });
-    const { data: orders }   = await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id', authUser.id).order('created_at', { ascending: false });
-    allProducts = products || [];
-    allOrders   = orders   || [];
-
-    updateKPIs();
-    renderListings(allProducts);
-    renderOrders();
-    renderRevenueChart();
-    updateOverview();
+  // ── Tab switching ──
+  function switchTab(name: string) {
+    document.querySelectorAll('.tab-btn').forEach(t => t.classList.toggle('active', (t as HTMLElement).dataset.tab === name));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    if (name === 'performance') updatePerformance();
+    if (name === 'payments')    updatePayments();
+    if (name === 'marketing')   updateMarketing();
   }
-
-  // ── WA actions ──
-  (window as any)._saveWa = async () => {
-    const inp = document.getElementById('waInput') as HTMLInputElement;
-    const p = (window as any).kebayParseWA?.(inp?.value||'');
-    if (!p?.valid) { inp.style.borderColor='#e53e3e'; return; }
-    await supabase.from('profiles').update({ whatsapp_number: p.e164 }).eq('id', authUser.id);
-    const { data: prof } = await supabase.from('profiles').select('*').eq('id', authUser.id).single();
-    renderWaStrip(prof);
-  };
-  (window as any)._startEditWa = () => { const r=document.getElementById('waEditRow'); if(r)r.style.display='flex'; };
-  (window as any)._saveWaEdit = async () => {
-    const inp=document.getElementById('waInputEdit') as HTMLInputElement;
-    const p=(window as any).kebayParseWA?.(inp?.value||'');
-    if (!p?.valid) { inp.style.borderColor='#e53e3e'; return; }
-    await supabase.from('profiles').update({ whatsapp_number:p.e164 }).eq('id', authUser.id);
-    const { data: prof } = await supabase.from('profiles').select('*').eq('id', authUser.id).single();
-    renderWaStrip(prof);
-  };
+  (window as any).switchTab = switchTab;
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab((btn as HTMLElement).dataset.tab!));
+  });
 
   // ── Filters ──
-  document.getElementById('searchListings')?.addEventListener('input', ()=>renderListings(allProducts));
-  document.getElementById('filterStatus')?.addEventListener('change', ()=>renderListings(allProducts));
+  document.getElementById('searchListings')?.addEventListener('input',  () => renderListings(allProducts));
+  document.getElementById('filterStatus')?.addEventListener('change',   () => renderListings(allProducts));
   document.querySelectorAll('#orderFilterTabs .ftab').forEach(btn => {
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('#orderFilterTabs .ftab').forEach(b=>b.classList.remove('active'));
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#orderFilterTabs .ftab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      orderFilter=(btn as HTMLElement).dataset.filter||'all';
+      orderFilter = (btn as HTMLElement).dataset.filter || 'all';
       renderOrders();
     });
   });
 
   // ── Edit modal ──
   (window as any)._editProduct = (id: string) => {
-    const p=allProducts.find(x=>x.id===id); if(!p) return;
-    (document.getElementById('editProductId') as HTMLInputElement).value=id;
-    (document.getElementById('editTitle') as HTMLInputElement).value=p.title;
-    (document.getElementById('editPrice') as HTMLInputElement).value=p.price;
-    (document.getElementById('editDesc') as HTMLTextAreaElement).value=p.description||'';
-    (document.getElementById('editStock') as HTMLInputElement).value=p.stock;
-    (document.getElementById('editCategory') as HTMLSelectElement).value=p.category;
-    (document.getElementById('editIsActive') as HTMLInputElement).checked=p.is_active;
+    const p = allProducts.find((x: any) => x.id === id);
+    if (!p) return;
+    (document.getElementById('editProductId') as HTMLInputElement).value   = id;
+    (document.getElementById('editTitle')     as HTMLInputElement).value   = p.title;
+    (document.getElementById('editPrice')     as HTMLInputElement).value   = p.price;
+    (document.getElementById('editDesc')      as HTMLTextAreaElement).value = p.description || '';
+    (document.getElementById('editStock')     as HTMLInputElement).value   = p.stock;
+    (document.getElementById('editCategory')  as HTMLSelectElement).value  = p.category;
+    (document.getElementById('editIsActive')  as HTMLInputElement).checked = p.is_active;
     document.getElementById('editProductModal')!.classList.add('open');
   };
-  document.getElementById('closeEditModal')?.addEventListener('click', ()=>document.getElementById('editProductModal')!.classList.remove('open'));
-  document.getElementById('cancelEditModal')?.addEventListener('click', ()=>document.getElementById('editProductModal')!.classList.remove('open'));
-  document.getElementById('saveEditProduct')?.addEventListener('click', async ()=>{
-    const id=(document.getElementById('editProductId') as HTMLInputElement).value;
-    const updates={
-      title:(document.getElementById('editTitle') as HTMLInputElement).value.trim(),
-      price:parseInt((document.getElementById('editPrice') as HTMLInputElement).value),
-      description:(document.getElementById('editDesc') as HTMLTextAreaElement).value.trim(),
-      stock:parseInt((document.getElementById('editStock') as HTMLInputElement).value),
-      category:(document.getElementById('editCategory') as HTMLSelectElement).value,
-      is_active:(document.getElementById('editIsActive') as HTMLInputElement).checked,
+  document.getElementById('closeEditModal')?.addEventListener('click',  () => document.getElementById('editProductModal')!.classList.remove('open'));
+  document.getElementById('cancelEditModal')?.addEventListener('click', () => document.getElementById('editProductModal')!.classList.remove('open'));
+  document.getElementById('saveEditProduct')?.addEventListener('click', async () => {
+    const id = (document.getElementById('editProductId') as HTMLInputElement).value;
+    const updates = {
+      title:       (document.getElementById('editTitle')    as HTMLInputElement).value.trim(),
+      price:       parseInt((document.getElementById('editPrice') as HTMLInputElement).value),
+      description: (document.getElementById('editDesc')     as HTMLTextAreaElement).value.trim(),
+      stock:       parseInt((document.getElementById('editStock') as HTMLInputElement).value),
+      category:    (document.getElementById('editCategory') as HTMLSelectElement).value,
+      is_active:   (document.getElementById('editIsActive') as HTMLInputElement).checked,
     };
-    const idx=allProducts.findIndex(p=>p.id===id);
-    if (idx>-1) allProducts[idx]={...allProducts[idx],...updates};
+    const idx = allProducts.findIndex((p: any) => p.id === id);
+    if (idx > -1) allProducts[idx] = { ...allProducts[idx], ...updates };
     renderListings(allProducts); updateKPIs();
     document.getElementById('editProductModal')!.classList.remove('open');
     if (!id.startsWith('demo')) await supabase.from('products').update(updates).eq('id', id);
@@ -731,67 +610,117 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   // ── Other actions ──
   (window as any)._toggleActive = async (id: string, current: boolean) => {
-    const p=allProducts.find(x=>x.id===id); if(p) p.is_active=!current;
+    const p = allProducts.find((x: any) => x.id === id);
+    if (p) p.is_active = !current;
     renderListings(allProducts); updateKPIs(); updateOverview();
-    if (!id.startsWith('demo')) await supabase.from('products').update({ is_active:!current }).eq('id', id);
+    if (!id.startsWith('demo')) await supabase.from('products').update({ is_active: !current }).eq('id', id);
   };
   (window as any)._deleteProduct = async (id: string) => {
     if (!confirm('Delete this listing?')) return;
-    allProducts=allProducts.filter(p=>p.id!==id);
+    allProducts = allProducts.filter((p: any) => p.id !== id);
     renderListings(allProducts); updateKPIs(); updateOverview();
     if (!id.startsWith('demo')) await supabase.from('products').delete().eq('id', id);
   };
   (window as any)._updateStatus = async (id: string, status: string) => {
-    const o=allOrders.find(x=>x.id===id); if(o) o.status=status;
+    const o = allOrders.find((x: any) => x.id === id);
+    if (o) o.status = status;
     renderOrders(); updateKPIs(); updateOverview();
     if (!id.startsWith('ord')) await supabase.from('orders').update({ status }).eq('id', id);
   };
+  (window as any)._saveWa = async () => {
+    const inp    = document.getElementById('waInput') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(inp?.value || '');
+    if (!parsed?.valid) { if (inp) inp.style.borderColor = '#e53e3e'; return; }
+    await supabase.from('profiles').update({ whatsapp_number: parsed.e164 }).eq('id', currentUserId);
+    const { data: prof } = await supabase.from('profiles').select('*').eq('id', currentUserId).single();
+    renderWaStrip(prof);
+  };
+  (window as any)._startEditWa = () => { const r = document.getElementById('waEditRow'); if (r) r.style.display = 'flex'; };
+  (window as any)._saveWaEdit = async () => {
+    const inp    = document.getElementById('waInputEdit') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(inp?.value || '');
+    if (!parsed?.valid) { if (inp) inp.style.borderColor = '#e53e3e'; return; }
+    await supabase.from('profiles').update({ whatsapp_number: parsed.e164 }).eq('id', currentUserId);
+    const { data: prof } = await supabase.from('profiles').select('*').eq('id', currentUserId).single();
+    renderWaStrip(prof);
+  };
 
   // ── Profile ──
-  document.getElementById('saveProfile')?.addEventListener('click', async ()=>{
-    const name=(document.getElementById('profileName') as HTMLInputElement).value.trim();
-    const waInp=document.getElementById('profileWa') as HTMLInputElement;
-    const parsed=(window as any).kebayParseWA?.(waInp.value);
-    if (waInp.value.trim() && !parsed?.valid) { waInp.style.borderColor='#e53e3e'; waInp.focus(); return; }
-    const wa=parsed?.e164||waInp.value.trim().replace(/[\s-]/g,'');
-    await supabase.from('profiles').update({ full_name:name, whatsapp_number:wa }).eq('id', authUser.id);
-    document.getElementById('profileSaved')!.style.display='inline';
-    setTimeout(()=>{document.getElementById('profileSaved')!.style.display='none';},2000);
+  document.getElementById('saveProfile')?.addEventListener('click', async () => {
+    const name   = (document.getElementById('profileName') as HTMLInputElement).value.trim();
+    const waInp  = document.getElementById('profileWa') as HTMLInputElement;
+    const parsed = (window as any).kebayParseWA?.(waInp.value);
+    if (waInp.value.trim() && !parsed?.valid) { waInp.style.borderColor = '#e53e3e'; waInp.focus(); return; }
+    const wa = parsed?.e164 || waInp.value.trim().replace(/[\s-]/g, '');
+    await supabase.from('profiles').update({ full_name: name, whatsapp_number: wa }).eq('id', currentUserId);
+    const saved = document.getElementById('profileSaved');
+    if (saved) { saved.style.display = 'inline'; setTimeout(() => { saved.style.display = 'none'; }, 2000); }
   });
 
   // ── Sign out ──
-  document.getElementById('signOutBtn')?.addEventListener('click', async ()=>{
+  document.getElementById('signOutBtn')?.addEventListener('click', async () => {
     await supabase.auth.signOut();
     localStorage.removeItem('kebay_role');
     window.location.href = B + '/';
   });
 
-  // ── Tab switching ──
-  function switchTab(name: string) {
-    document.querySelectorAll('.tab-btn').forEach(t=>t.classList.toggle('active',(t as HTMLElement).dataset.tab===name));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
-    if (name==='performance') updatePerformance();
-    if (name==='payments')    updatePayments();
-    if (name==='marketing')   updateMarketing();
+  // ── Load dashboard (called after auth) ──
+  async function loadDashboard(userId: string) {
+    currentUserId = userId;
+    const { data: profile } = await supabase.from('profiles').select('*').eq('id', userId).single();
+    const titleEl = document.getElementById('dashTitle');
+    const subEl   = document.getElementById('dashSubtitle');
+    if (titleEl) titleEl.textContent = `🏪 ${profile?.full_name || 'My Store'}`;
+    if (subEl)   subEl.textContent   = `Welcome back, ${profile?.full_name || ''} 👋`;
+    renderWaStrip(profile);
+    (document.getElementById('profileName')  as HTMLInputElement).value  = profile?.full_name || '';
+    (document.getElementById('profileWa')    as HTMLInputElement).value  = profile?.whatsapp_number || '';
+    const roleEl = document.getElementById('profileRole');
+    if (roleEl) roleEl.textContent = profile?.role === 'seller' ? '🏪 Seller' : profile?.role === 'admin' ? '⚙️ Admin' : '🛍️ Buyer';
+
+    const { data: products } = await supabase.from('products').select('*').eq('seller_id', userId).order('created_at', { ascending: false });
+    const { data: orders }   = await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id', userId).order('created_at', { ascending: false });
+    allProducts = products || [];
+    allOrders   = orders   || [];
+
+    updateKPIs(); renderListings(allProducts); renderOrders(); renderRevenueChart(); updateOverview();
+
+    // Realtime
+    supabase.channel('seller-products-' + userId)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
+        const { data } = await supabase.from('products').select('*').eq('seller_id', userId).order('created_at', { ascending: false });
+        allProducts = data || [];
+        renderListings(allProducts); updateKPIs(); updateOverview();
+      }).subscribe();
+
+    supabase.channel('seller-orders-' + userId)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, async () => {
+        const { data } = await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id', userId).order('created_at', { ascending: false });
+        allOrders = data || [];
+        renderOrders(); renderRevenueChart(); updateKPIs(); updateOverview();
+      }).subscribe();
   }
-  (window as any).switchTab = switchTab;
-  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn=>{
-    btn.addEventListener('click', ()=>switchTab((btn as HTMLElement).dataset.tab!));
+
+  // ── Auth check then boot ──
+  supabase.auth.getUser().then(({ data: { user } }) => {
+    if (!user) {
+      document.body.style.overflow = 'hidden';
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;background:#f5f5f5;z-index:9999;display:flex;align-items:center;justify-content:center;';
+      overlay.innerHTML = `
+        <div style="text-align:center;padding:40px;background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,.1);max-width:380px;width:90%;">
+          <div style="font-size:48px;margin-bottom:16px;">🏪</div>
+          <h2 style="font-size:20px;font-weight:900;margin-bottom:8px;">Seller account required</h2>
+          <p style="color:#666;font-size:14px;margin-bottom:24px;">Sign in to your seller account or register as a new seller.</p>
+          <a href="${B}/auth/signin?return=${encodeURIComponent(window.location.pathname)}"
+            style="display:block;padding:14px;background:#e8450a;color:#fff;border-radius:50px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:10px;">Sign In</a>
+          <a href="${B}/auth/register?role=seller"
+            style="display:block;padding:14px;background:#f5f5f5;color:#333;border-radius:50px;font-weight:700;font-size:15px;text-decoration:none;">Register as Seller</a>
+          <div style="margin-top:16px;"><a href="${B}/" style="color:#888;font-size:13px;">← Back to home</a></div>
+        </div>`;
+      document.body.appendChild(overlay);
+      return;
+    }
+    loadDashboard(user.id);
   });
-
-  // ── Realtime ──
-  supabase.channel('seller-products')
-    .on('postgres_changes',{event:'*',schema:'public',table:'products'},async()=>{
-      const { data }=await supabase.from('products').select('*').eq('seller_id',authUser.id).order('created_at',{ascending:false});
-      allProducts=data||[]; renderListings(allProducts); updateKPIs(); updateOverview();
-    }).subscribe();
-
-  supabase.channel('seller-orders')
-    .on('postgres_changes',{event:'*',schema:'public',table:'orders'},async()=>{
-      const { data }=await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id',authUser.id).order('created_at',{ascending:false});
-      allOrders=data||[]; renderOrders(); renderRevenueChart(); updateKPIs(); updateOverview();
-    }).subscribe();
-
-  loadDashboard();
-  })();
 </script>
