@@ -424,6 +424,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   const B = (window as any).BASE_URL || '';
 
+  (async () => {
   // ── Auth gate ──
   const { data: { user: authUser } } = await supabase.auth.getUser();
   if (!authUser) {
@@ -442,7 +443,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div style="margin-top:16px;"><a href="${B}/" style="color:#888;font-size:13px;">← Back to home</a></div>
       </div>`;
     document.body.appendChild(overlay);
-    throw new Error('Not authenticated');
+    return;
   }
 
   function ksh(n: number) { return `KSh ${n.toLocaleString('en-KE')}`; }
@@ -792,4 +793,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }).subscribe();
 
   loadDashboard();
+  })();
 </script>
