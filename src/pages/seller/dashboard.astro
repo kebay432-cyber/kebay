@@ -335,9 +335,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     images: p.images, category: p.category, stock: p.stock, is_active: true,
   }));
   const demoOrders = [
-    { id:'ord-001', products:{ title:DEMO_PRODUCTS[0].title, images:DEMO_PRODUCTS[0].images, price:DEMO_PRODUCTS[0].price }, quantity:1, status:'pending',   buyer_wa:DEMO_PRODUCTS[0].seller.whatsapp },
-    { id:'ord-002', products:{ title:DEMO_PRODUCTS[3].title, images:DEMO_PRODUCTS[3].images, price:DEMO_PRODUCTS[3].price }, quantity:1, status:'confirmed', buyer_wa:DEMO_PRODUCTS[3].seller.whatsapp },
-    { id:'ord-003', products:{ title:DEMO_PRODUCTS[9].title, images:DEMO_PRODUCTS[9].images, price:DEMO_PRODUCTS[9].price }, quantity:2, status:'delivered', buyer_wa:DEMO_PRODUCTS[9].seller.whatsapp },
+    { id:'ord-001', products:{ title:DEMO_PRODUCTS[0].title, images:DEMO_PRODUCTS[0].images, price:DEMO_PRODUCTS[0].price }, quantity:1, status:'pending',   buyer:{ whatsapp_number: DEMO_PRODUCTS[0].seller.whatsapp, full_name: DEMO_PRODUCTS[0].seller.name } },
+    { id:'ord-002', products:{ title:DEMO_PRODUCTS[3].title, images:DEMO_PRODUCTS[3].images, price:DEMO_PRODUCTS[3].price }, quantity:1, status:'confirmed', buyer:{ whatsapp_number: DEMO_PRODUCTS[3].seller.whatsapp, full_name: DEMO_PRODUCTS[3].seller.name } },
+    { id:'ord-003', products:{ title:DEMO_PRODUCTS[9].title, images:DEMO_PRODUCTS[9].images, price:DEMO_PRODUCTS[9].price }, quantity:2, status:'delivered', buyer:{ whatsapp_number: DEMO_PRODUCTS[9].seller.whatsapp, full_name: DEMO_PRODUCTS[9].seller.name } },
   ];
 
   let allProducts: any[] = [];
@@ -409,7 +409,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <select onchange="window._updateStatus('${o.id}',this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #ddd;font-size:11px;cursor:pointer;">
             ${['pending', 'confirmed', 'shipped', 'delivered'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s.charAt(0).toUpperCase() + s.slice(1)}</option>`).join('')}
           </select>
-          ${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:12px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}
+          ${o.buyer?.whatsapp_number ? `<a href="https://wa.me/${normalizeWA(o.buyer.whatsapp_number)}" target="_blank" style="font-size:12px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}
         </div>
       </div>`).join('');
   }
@@ -453,7 +453,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       const lowStock = allProducts.filter((p: any) => p.is_active && p.stock <= 2);
       let html = '';
       pendingO.slice(0, 3).forEach((o: any) => {
-        html += `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">Buyer contacted · Qty ${o.quantity}</div></div><div class="row-right"><span class="pill pill-pending">⏳ Pending</span>${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}</div></div>`;
+        html += `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">Buyer contacted · Qty ${o.quantity}</div></div><div class="row-right"><span class="pill pill-pending">⏳ Pending</span>${o.buyer?.whatsapp_number ? `<a href="https://wa.me/${normalizeWA(o.buyer.whatsapp_number)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 10px;border-radius:50px;font-weight:600;">💬 Chat</a>` : ''}</div></div>`;
       });
       lowStock.forEach((p: any) => {
         html += `<div class="row"><span style="font-size:20px;">⚠️</span><div class="row-info"><div class="row-title">${p.title}</div><div class="row-meta">Low stock: ${p.stock} remaining</div></div></div>`;
@@ -464,7 +464,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (ovOrders) {
       const last5 = allOrders.slice(0, 5);
       ovOrders.innerHTML = last5.length
-        ? last5.map((o: any) => `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">#${o.id.toString().slice(-8).toUpperCase()} · ${ksh((o.products?.price || 0) * o.quantity)}</div></div><div class="row-right"><span class="pill pill-${o.status}">${statusIcon[o.status] || ''} ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span>${o.buyer_wa ? `<a href="https://wa.me/${normalizeWA(o.buyer_wa)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 9px;border-radius:50px;font-weight:600;">💬</a>` : ''}</div></div>`).join('')
+        ? last5.map((o: any) => `<div class="row"><img src="${o.products?.images?.[0] || 'https://picsum.photos/52'}" class="row-img" /><div class="row-info"><div class="row-title">${o.products?.title || 'Product'}</div><div class="row-meta">#${o.id.toString().slice(-8).toUpperCase()} · ${ksh((o.products?.price || 0) * o.quantity)}</div></div><div class="row-right"><span class="pill pill-${o.status}">${statusIcon[o.status] || ''} ${o.status.charAt(0).toUpperCase() + o.status.slice(1)}</span>${o.buyer?.whatsapp_number ? `<a href="https://wa.me/${normalizeWA(o.buyer.whatsapp_number)}" target="_blank" style="font-size:11px;background:#25D366;color:#fff;padding:4px 9px;border-radius:50px;font-weight:600;">💬</a>` : ''}</div></div>`).join('')
         : '<div style="padding:20px;text-align:center;color:#888;">No orders yet</div>';
     }
 
@@ -679,26 +679,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (roleEl) roleEl.textContent = profile?.role === 'seller' ? '🏪 Seller' : profile?.role === 'admin' ? '⚙️ Admin' : '🛍️ Buyer';
 
     const { data: products } = await supabase.from('products').select('*').eq('seller_id', userId).order('created_at', { ascending: false });
-    const { data: orders }   = await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id', userId).order('created_at', { ascending: false });
+    const { data: orders }   = await supabase.from('orders')
+      .select('*, products(title,images,price), buyer:profiles!buyer_id(full_name, whatsapp_number)')
+      .eq('seller_id', userId)
+      .order('created_at', { ascending: false });
     allProducts = products || [];
     allOrders   = orders   || [];
 
     updateKPIs(); renderListings(allProducts); renderOrders(); renderRevenueChart(); updateOverview();
 
     // Realtime
-    supabase.channel('seller-products-' + userId)
+    const prodCh = supabase.channel('seller-products-' + userId)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, async () => {
         const { data } = await supabase.from('products').select('*').eq('seller_id', userId).order('created_at', { ascending: false });
         allProducts = data || [];
         renderListings(allProducts); updateKPIs(); updateOverview();
       }).subscribe();
 
-    supabase.channel('seller-orders-' + userId)
+    const ordCh = supabase.channel('seller-orders-' + userId)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, async () => {
-        const { data } = await supabase.from('orders').select('*, products(title,images,price)').eq('seller_id', userId).order('created_at', { ascending: false });
+        const { data } = await supabase.from('orders')
+          .select('*, products(title,images,price), buyer:profiles!buyer_id(full_name, whatsapp_number)')
+          .eq('seller_id', userId)
+          .order('created_at', { ascending: false });
         allOrders = data || [];
         renderOrders(); renderRevenueChart(); updateKPIs(); updateOverview();
       }).subscribe();
+
+    window.addEventListener('beforeunload', () => { prodCh.unsubscribe(); ordCh.unsubscribe(); });
   }
 
   // ── Auth check then boot ──

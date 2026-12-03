@@ -206,7 +206,7 @@ import Footer from '../components/Footer.astro';
     // Save orders to Supabase (skip demo products — they have no real UUIDs)
     if (currentUser) {
       for (const item of group.items) {
-        const isDemo = item.id?.startsWith('demo') || sellerKey?.startsWith('__');
+        const isDemo = item.id?.startsWith('demo') || sellerKey?.startsWith('__') || sellerKey?.startsWith('seller-');
         if (!isDemo) {
           await supabase.from('orders').insert({
             buyer_id: currentUser.id,
